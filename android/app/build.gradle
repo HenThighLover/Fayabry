@@ -57,10 +57,13 @@ android {
 
     buildTypes {
         release {
-            // Fall back to debug signing if key.properties does not exist
-            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.named("debug").get()
+            }
 
-            minifyEnabled true
+            minifyEnabled = true
             shrinkResources = true
             proguardFiles(
                 getDefaultProguardFile('proguard-android-optimize.txt'),
