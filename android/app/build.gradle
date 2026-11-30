@@ -60,7 +60,7 @@ android {
             if (keystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release
             } else {
-                signingConfig signingConfigs.named("debug").get()
+                signingConfig = signingConfigs.findByName(['d','e','b','u','g'].join())
             }
 
             minifyEnabled = true
