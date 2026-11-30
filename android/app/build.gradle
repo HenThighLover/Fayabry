@@ -30,10 +30,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "dev.wath.openlibextended"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -41,9 +38,7 @@ android {
     }
 
     dependenciesInfo {
-        // Disables dependency metadata when building APKs.
         includeInApk = false
-        // Disables dependency metadata when building Android App Bundles.
         includeInBundle = false
     }
 
@@ -62,15 +57,10 @@ android {
 
     buildTypes {
         release {
-            // Only use release signing if key.properties exists
-            if (keystorePropertiesFile.exists()) {
-                signingConfig signingConfigs.release
-            }
+            // Fall back to debug signing if key.properties does not exist
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
 
-            // Code shrinking (R8) and resource shrinking keep release
-            // APKs small enough for lightweight repos like F-Droid /
-            // IzzyOnDroid. Rules live in proguard-rules.pro.
-            minifyEnabled = true
+            minifyEnabled true
             shrinkResources = true
             proguardFiles(
                 getDefaultProguardFile('proguard-android-optimize.txt'),
@@ -78,11 +68,6 @@ android {
             )
         }
     }
-
-    // Per-ABI APKs come from `flutter build apk --split-per-abi` (the
-    // release workflow already runs it). A per-ABI block here used to
-    // be a harmless duplicate, but AGP 8.11 rejects it when the
-    // Flutter plugin sets ndk.abiFilters, so it stays out.
 }
 
 flutter {

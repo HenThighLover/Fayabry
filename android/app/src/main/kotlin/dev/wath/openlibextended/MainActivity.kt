@@ -13,7 +13,7 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "openlib/readers")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fayabry/readers")
             .setMethodCallHandler { call, result ->
                 try {
                     val mime = call.argument<String>("mimeType")
@@ -24,9 +24,6 @@ class MainActivity : FlutterActivity() {
                             val file = File(call.argument<String>("path") ?: "")
                             require(file.isFile) { "The book file could not be found." }
                             val reader = call.argument<String>("reader") ?: "ask"
-                            // The app already declares this FileProvider with
-                            // the same roots, so do not depend on the private
-                            // authority owned by the open_file plugin.
                             val uri = FileProvider.getUriForFile(this,
                                 "$packageName.fileprovider", file)
                             val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -48,9 +45,9 @@ class MainActivity : FlutterActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun readers(mime: String): List<Map<String, String>> {
+    private fun readers(mime: String): Any {
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(Uri.parse("content://openlib/book"), mime)
+            setDataAndType(Uri.parse("content://fayabry/book"), mime)
         }
         return packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
             .filter { it.activityInfo.packageName != packageName }
